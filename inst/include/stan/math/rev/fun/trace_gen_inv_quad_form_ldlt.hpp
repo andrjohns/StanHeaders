@@ -45,7 +45,7 @@ inline var trace_gen_inv_quad_form_ldlt(const Td& D, LDLT_factor<Ta>& A,
     arena_t<promote_scalar_t<var, Ta>> arena_A = A.matrix();
     arena_t<promote_scalar_t<var, Tb>> arena_B = B;
     arena_t<promote_scalar_t<var, Td>> arena_D = D;
-    auto AsolveB = to_arena(A.ldlt().solve(arena_B.val()));
+    auto AsolveB = to_arena(A.ldlt().solve(arena_B.val_op()));
     auto BTAsolveB = to_arena(arena_B.val_op().transpose() * AsolveB);
 
     var res = (arena_D.val() * BTAsolveB).trace();
@@ -67,7 +67,7 @@ inline var trace_gen_inv_quad_form_ldlt(const Td& D, LDLT_factor<Ta>& A,
     arena_t<promote_scalar_t<var, Ta>> arena_A = A.matrix();
     arena_t<promote_scalar_t<var, Tb>> arena_B = B;
     arena_t<promote_scalar_t<double, Td>> arena_D = value_of(D);
-    auto AsolveB = to_arena(A.ldlt().solve(arena_B.val()));
+    auto AsolveB = to_arena(A.ldlt().solve(arena_B.val_op()));
 
     var res = (arena_D * arena_B.val_op().transpose() * AsolveB).trace();
 
@@ -121,7 +121,7 @@ inline var trace_gen_inv_quad_form_ldlt(const Td& D, LDLT_factor<Ta>& A,
              && !is_constant<Td>::value) {
     arena_t<promote_scalar_t<var, Tb>> arena_B = B;
     arena_t<promote_scalar_t<var, Td>> arena_D = D;
-    auto AsolveB = to_arena(A.ldlt().solve(arena_B.val()));
+    auto AsolveB = to_arena(A.ldlt().solve(arena_B.val_op()));
     auto BTAsolveB = to_arena(arena_B.val_op().transpose() * AsolveB);
 
     var res = (arena_D.val() * BTAsolveB).trace();
@@ -140,7 +140,7 @@ inline var trace_gen_inv_quad_form_ldlt(const Td& D, LDLT_factor<Ta>& A,
              && is_constant<Td>::value) {
     arena_t<promote_scalar_t<var, Tb>> arena_B = B;
     arena_t<promote_scalar_t<double, Td>> arena_D = value_of(D);
-    auto AsolveB = to_arena(A.ldlt().solve(arena_B.val()));
+    auto AsolveB = to_arena(A.ldlt().solve(arena_B.val_op()));
 
     var res = (arena_D * arena_B.val_op().transpose() * AsolveB).trace();
 
@@ -201,7 +201,7 @@ inline var trace_gen_inv_quad_form_ldlt(const Td& D, const LDLT_factor<Ta>& A,
     arena_t<promote_scalar_t<var, Ta>> arena_A = A.matrix();
     arena_t<promote_scalar_t<var, Tb>> arena_B = B;
     arena_t<promote_scalar_t<var, Td>> arena_D = D;
-    auto AsolveB = to_arena(A.ldlt().solve(arena_B.val()));
+    auto AsolveB = to_arena(A.ldlt().solve(arena_B.val_op()));
     auto BTAsolveB = to_arena(arena_B.val_op().transpose() * AsolveB);
 
     var res = (arena_D.val().asDiagonal() * BTAsolveB).trace();
@@ -222,7 +222,7 @@ inline var trace_gen_inv_quad_form_ldlt(const Td& D, const LDLT_factor<Ta>& A,
     arena_t<promote_scalar_t<var, Ta>> arena_A = A.matrix();
     arena_t<promote_scalar_t<var, Tb>> arena_B = B;
     arena_t<promote_scalar_t<double, Td>> arena_D = value_of(D);
-    auto AsolveB = to_arena(A.ldlt().solve(arena_B.val()));
+    auto AsolveB = to_arena(A.ldlt().solve(arena_B.val_op()));
 
     var res = (arena_D.asDiagonal() * arena_B.val_op().transpose() * AsolveB)
                   .trace();
@@ -278,7 +278,7 @@ inline var trace_gen_inv_quad_form_ldlt(const Td& D, const LDLT_factor<Ta>& A,
              && !is_constant<Td>::value) {
     arena_t<promote_scalar_t<var, Tb>> arena_B = B;
     arena_t<promote_scalar_t<var, Td>> arena_D = D;
-    auto AsolveB = to_arena(A.ldlt().solve(arena_B.val()));
+    auto AsolveB = to_arena(A.ldlt().solve(arena_B.val_op()));
     auto BTAsolveB = to_arena(arena_B.val_op().transpose() * AsolveB);
 
     var res = (arena_D.val().asDiagonal() * BTAsolveB).trace();
@@ -296,7 +296,7 @@ inline var trace_gen_inv_quad_form_ldlt(const Td& D, const LDLT_factor<Ta>& A,
              && is_constant<Td>::value) {
     arena_t<promote_scalar_t<var, Tb>> arena_B = B;
     arena_t<promote_scalar_t<double, Td>> arena_D = value_of(D);
-    auto AsolveB = to_arena(A.ldlt().solve(arena_B.val()));
+    auto AsolveB = to_arena(A.ldlt().solve(arena_B.val_op()));
 
     var res = (arena_D.asDiagonal() * arena_B.val_op().transpose() * AsolveB)
                   .trace();

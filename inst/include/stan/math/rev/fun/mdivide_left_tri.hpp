@@ -359,7 +359,7 @@ inline auto mdivide_left_tri(const T1 &A, const T2 &B) {
     auto arena_A_val = to_arena(arena_A.val());
 
     arena_t<ret_type> res
-        = arena_A_val.template triangularView<TriView>().solve(arena_B.val());
+        = arena_A_val.template triangularView<TriView>().solve(arena_B.val_op());
 
     reverse_pass_callback([arena_A, arena_B, arena_A_val, res]() mutable {
       promote_scalar_t<double, T2> adjB
@@ -394,7 +394,7 @@ inline auto mdivide_left_tri(const T1 &A, const T2 &B) {
     arena_t<promote_scalar_t<var, T2>> arena_B = B;
 
     arena_t<ret_type> res
-        = arena_A.template triangularView<TriView>().solve(arena_B.val());
+        = arena_A.template triangularView<TriView>().solve(arena_B.val_op());
 
     reverse_pass_callback([arena_A, arena_B, res]() mutable {
       promote_scalar_t<double, T2> adjB

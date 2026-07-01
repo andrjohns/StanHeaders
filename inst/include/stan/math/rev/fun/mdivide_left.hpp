@@ -43,7 +43,7 @@ inline auto mdivide_left(const T1& A, const T2& B) {
     arena_t<promote_scalar_t<var, T2>> arena_B = B;
 
     auto hqr_A_ptr = make_chainable_ptr(arena_A.val().householderQr());
-    arena_t<ret_type> res = hqr_A_ptr->solve(arena_B.val());
+    arena_t<ret_type> res = hqr_A_ptr->solve(arena_B.val_op());
     reverse_pass_callback([arena_A, arena_B, hqr_A_ptr, res]() mutable {
       promote_scalar_t<double, T2> adjB
           = hqr_A_ptr->householderQ()
@@ -60,7 +60,7 @@ inline auto mdivide_left(const T1& A, const T2& B) {
     arena_t<promote_scalar_t<var, T2>> arena_B = B;
 
     auto hqr_A_ptr = make_chainable_ptr(value_of(A).householderQr());
-    arena_t<ret_type> res = hqr_A_ptr->solve(arena_B.val());
+    arena_t<ret_type> res = hqr_A_ptr->solve(arena_B.val_op());
     reverse_pass_callback([arena_B, hqr_A_ptr, res]() mutable {
       arena_B.adj() += hqr_A_ptr->householderQ()
                        * hqr_A_ptr->matrixQR()

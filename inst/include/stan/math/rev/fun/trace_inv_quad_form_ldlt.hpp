@@ -38,7 +38,7 @@ inline var trace_inv_quad_form_ldlt(LDLT_factor<T1>& A, const T2& B) {
   if (!is_constant<T1>::value && !is_constant<T2>::value) {
     arena_t<promote_scalar_t<var, T1>> arena_A = A.matrix();
     arena_t<promote_scalar_t<var, T2>> arena_B = B;
-    auto AsolveB = to_arena(A.ldlt().solve(arena_B.val()));
+    auto AsolveB = to_arena(A.ldlt().solve(arena_B.val_op()));
 
     var res = (arena_B.val_op().transpose() * AsolveB).trace();
 
@@ -63,7 +63,7 @@ inline var trace_inv_quad_form_ldlt(LDLT_factor<T1>& A, const T2& B) {
     return res;
   } else {
     arena_t<promote_scalar_t<var, T2>> arena_B = B;
-    auto AsolveB = to_arena(A.ldlt().solve(arena_B.val()));
+    auto AsolveB = to_arena(A.ldlt().solve(arena_B.val_op()));
 
     var res = (arena_B.val_op().transpose() * AsolveB).trace();
 

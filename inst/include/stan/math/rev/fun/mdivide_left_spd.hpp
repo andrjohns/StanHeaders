@@ -280,7 +280,7 @@ inline auto mdivide_left_spd(const T1 &A, const T2 &B) {
     check_pos_definite("mdivide_left_spd", "A", A_llt);
 
     arena_t<Eigen::MatrixXd> arena_A_llt = A_llt.matrixL();
-    arena_t<ret_type> res = A_llt.solve(arena_B.val());
+    arena_t<ret_type> res = A_llt.solve(arena_B.val_op());
 
     reverse_pass_callback([arena_A, arena_B, arena_A_llt, res]() mutable {
       promote_scalar_t<double, T2> adjB = res.adj();
@@ -332,7 +332,7 @@ inline auto mdivide_left_spd(const T1 &A, const T2 &B) {
     check_pos_definite("mdivide_left_spd", "A", A_llt);
 
     arena_t<Eigen::MatrixXd> arena_A_llt = A_llt.matrixL();
-    arena_t<ret_type> res = A_llt.solve(arena_B.val());
+    arena_t<ret_type> res = A_llt.solve(arena_B.val_op());
 
     reverse_pass_callback([arena_B, arena_A_llt, res]() mutable {
       promote_scalar_t<double, T2> adjB = res.adj();
